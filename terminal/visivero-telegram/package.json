@@ -1,0 +1,22 @@
+{
+  "name": "visivero-telegram",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Her bot icin izole ayri Node surecinde calisan Telegram sinyal botlari (Hammer haric 8 bot)",
+  "scripts": {
+    "m1": "node bots/m1.cjs",
+    "m1-premium": "node bots/m1-premium.cjs",
+    "4s": "node bots/4s.cjs",
+    "4sniper": "node bots/4sniper.cjs",
+    "1dws": "node bots/1dws.cjs",
+    "div": "node bots/div.cjs",
+    "fr": "node bots/fr.cjs",
+    "v3": "node bots/v3.cjs",
+    "hazir-baslat": "node lib/baslat-hazir.cjs",
+    "kaynak-kontrol": "node lib/kaynak-kontrol.cjs",
+    "durum": "node lib/durum.cjs",
+    "durdur": "node lib/durdur.cjs",
+    "test": "node --test test/bot.test.cjs"
+  },
+  "dependencies": {}
+}

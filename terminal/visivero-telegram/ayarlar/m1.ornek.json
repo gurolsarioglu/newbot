@@ -1,0 +1,17 @@
+{
+  "token": "BURAYA_M1_A_BOTFATHER_TOKEN_YAZ",
+  "chatId": "",
+  "source": "local",
+  "localBaseUrl": "http://127.0.0.1:3200",
+  "pollIntervalMs": 3000,
+  "fetchLimit": 100,
+  "dedupSec": 30,
+  "maxAgeSec": 180,
+  "minSendIntervalMs": 1100,
+  "maxQueueSize": 60,
+  "onlyStarred": false,
+  "minBoostPct": 0,
+  "showFooter": true,
+  "onlySymbols": [],
+  "ignoreSymbols": []
+}

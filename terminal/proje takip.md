@@ -1031,3 +1031,47 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
     - **4S:** `KORUUSDT (+8.24%)`, `ZECUSDT (+4.73%)`, `SNDKUSDT (+4.04%)`
 
 
+
+
+---
+
+# 30.11.2026
+
+## 🛠️ Yaptıklarımız
+- `botlar-v1` klasörüne ve çalışan servislerine hiçbir şekilde dokunmadan `visivero-telegram/` altında tamamen bağımsız, her bot için izole Node.js süreç mimarisi kuruldu.
+- `visivero-telegram/lib/visivero.cjs`: `terminal.visivero.com/api/bot-messages` istemcisi (zaman aşımı, kronolojik sıralama, HTTP 429 hız sınırı beklemesi).
+- `visivero-telegram/lib/telegram.cjs`: Telegram Bot API istemcisi, otomatik `chatId` yakalama (`/start`), güvenli HTML temizleyici (mikro fiyat hassasiyeti korunur), TradingView & Binance alt bağlantıları.
+- `visivero-telegram/lib/runner.cjs`: Bot başına bağımsız kilit (`bot.lock`), atomik durum (`state.json`, `status.json`), dönen log (`bot.log`), ilk açılışta geçmişi spamlamama, ID + coin/yön tekrar engeli, kuyruk & 429 yönetimi, Telegram komutları (`/durum`, `/durdur`, `/baslat`, `/test`, `/yardim`).
+- `visivero-telegram/bots/m1.cjs` (**M1-A**) ve `visivero-telegram/bots/m1-premium.cjs` (**M1-A Premium**): Her biri kendi ayrı Node.js sürecinde çalışan bot giriş noktaları.
+- `visivero-telegram/ayarlar/m1.json`, `m1-premium.json` (+ `.ornek.json` şablonları), başlatıcı/durum/durdurma `.bat` ve `.cjs` araçları oluşturuldu.
+
+## 💡 Düşündüklerimiz
+- Botların birbirini etkilememesi için ortak süreç yerine her bot ayrı OS sürecinde (`node bots/<bot>.cjs`), ayrı durum/kilit/log klasöründe (`data/<bot>/`) ve ayrı token dosyasıyla çalışacak şekilde ayrıldı.
+- `durdur.cjs` yalnızca `visivero-telegram/data/*/bot.lock` içindeki PID'leri kapatır; `botlar-v1` süreçlerine asla dokunmaz.
+- M1 ailesi yüksek sıklıkta tekrar ürettiği için Telegram 429 riskine karşı varsayılan tekrar engeli (`dedupSec`: M1-A `30` sn, M1-A Premium `15` sn; istenirse `0` yapılabilir) ve kuyruk üst sınırı eklendi.
+
+## 💬 Konuşmalarımız ve Onaylananlar
+- Kullanıcı `botlar-v1` projesinin incelenmesini ve Visivero API adresinin bulunmasını istedi.
+- Ardından `botlar-v1` durdurulmadan ve bozulmadan ayrı bir klasörde, her botun kendi izole Node sürecinde çalışacağı Visivero → Telegram bot sisteminin kurulmasını (ilk olarak **M1-A** ve **M1-A Premium**) onayladı ve başlattı.
+
+## ✅ Tamamlanan İşler ve Doğrulama
+- Tüm `.cjs` dosyaları `node -c` sözdizimi kontrolünden geçti.
+- `node --test test/bot.test.cjs`: **5/5 test başarılı** (HTML/mikro fiyat, Visivero 429/sıralama, cold-start + dedup, iki bot tam izolasyon, Telegram `/durdur` & `/baslat` komutları).
+- `botlar-v1/data/denetci.json` kontrol edildi: mevcut 7 servis kesintisiz çalışmaya devam ediyor (`restarts: 0`).
+
+### 🔨 Ek Geliştirme (30.11.2026) — Yerel 8 Bot Genişlemesi & Hammer Ailesi Çözümü
+- **Yaptıklarımız:**
+  - Canlı Visivero API uç noktaları (`terminal.visivero.com/api/bot-messages`) tüm 12 botta `HTTP 403 Forbidden` verdiği için, `visivero-telegram/` altındaki 8 Hammer-dışı izole bot (`m1`, `m1-premium`, `4s`, `4sniper`, `1dws`, `div`, `fr`, `v3`) yalnızca-okuma yerel beslemeye (`http://127.0.0.1:3200/api/messages`) bağlandı (`lib/local-feed.cjs`, `lib/kaynak-kontrol.cjs`, `bots/*.cjs`, `baslat-*.bat`).
+  - `visivero-telegram/hammer-arastirma/` altında 15 çevrimdışı analiz betiği (`01-arsiv-analiz.cjs` .. `15-r1-ve-1ds1-ince-ayar.cjs`) ile 60.539 Hammer arşiv mesajı (`hammer-pro`, `hammer`, `hammer-pro-plus`, `1d-hammer-pro`) ve 46.837 yerel mum önbelleği incelendi.
+  - `visivero-telegram/lib/ind.cjs` ve `visivero-telegram/lib/hammer-motor.cjs` oluşturularak `botlar-v1`'e hiç dokunmadan bağımsız Hammer sinyal motoru ve mikro fiyat hassasiyetli Telegram mesaj formatlayıcısı kodlandı.
+  - `visivero-telegram/test/hammer-motor.test.cjs` ile 4 aylık 784 coinlik `1d-hammer-pro` ve 555 coinlik `1m` HOLD (`20-21.10`) geriye dönük testleri otomatik doğrulamaya eklendi.
+- **Düşündüklerimiz (Kritik Matematiksel Bulgular):**
+  - **`#R1` (Aşırı Alım Sert RSI Düşüşü):** Bar-içi değil **mum kapanışı** stratejisi olduğu ve tam sayı eşikleriyle (`RSI(14) >= 71`, `RSI[i-1] - RSI[i] >= 5`, `SMA14(RSI) >= 65`) çalıştığı çözüldü (`1d-hammer-pro`'da **P=%89.9, R=%100.0, F1=%94.7**, 1m'de 4s soğumayla **R=%100**, 1sa ortalama getiri **+%2.79 / %80 kazanma**).
+  - **`#W1` (WaveTrend Dönüş):** Eski `|wt2| >= 53` yerine **her iki çizginin de `±55` dışında olması** (`|wt1| >= 55 && |wt2| >= 55`) gerektiği keşfedildi; `1d-hammer-pro` **F1=%90.5** (`P=%85.9, R=%95.7`), `1m #W1` ise holdout keskinliğini **%31 → %63.4** (`F1=%68.4`, birleşik **F1=%68.0**) seviyesine çıkararak 2 kattan fazla iyileştirdi.
+  - **`#S1` (Aşırı RSI/SMA Kesişimi):** `1d-hammer-pro`'da saatlik kapanışlarla **F1=%75.4** (`P=%70.1, R=%81.5`, 3g ort `+%1.48`); `1m`'de ise 4–5× iyileştirmeye rağmen (`P=%21.8`, `⭐` yıldızlıda 1sa ort `+%0.84`, `%91` lehte `>=%1`) 1m OHLC verisinden geri kazanılamayan iç tik/durum filtresi sınırı dürüstçe raporlandı.
+  - **`hammer` ve `hammer-pro-plus` türetimi:** `pro(#S1+#R1) -> hammer` **%100.0**, `⭐ || 6-yönlü aşırı -> hammer-pro-plus` **P=%99.83** doğrulandı.
+- **Konuşmalarımız ve Onaylananlar:**
+  - Kullanıcı Hammer dışı 8 botun yerel beslemeye yönlendirilmesini onayladı, ardından `botlar-v1`'de başarısız olunan Hammer ailesinin `visivero-telegram/` altında denenip çözülebilirliğinin test edilmesini istedi.
+- **Tamamlanan İşler ve Doğrulama:**
+  - `node --test visivero-telegram\test\bot.test.cjs visivero-telegram\test\hammer-motor.test.cjs`: **11/11 test başarılı** (7 izole bot testi + 4 Hammer motor ve gerçek arşiv tekrar testi).
+  - `botlar-v1` klasöründe sıfır değişiklik yapıldı.

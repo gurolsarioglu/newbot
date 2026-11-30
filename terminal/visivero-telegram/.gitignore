@@ -1,0 +1,8 @@
+# Gizli token ve sohbet kimlikleri asla git'e girmez
+ayarlar/*.json
+!ayarlar/*.ornek.json
+
+# Calisma zamani verileri, durum dosyalari, kilitler ve loglar
+data/
+*.log
+*.tmp
