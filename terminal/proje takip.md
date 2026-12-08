@@ -1075,3 +1075,24 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
 - **Tamamlanan İşler ve Doğrulama:**
   - `node --test visivero-telegram\test\bot.test.cjs visivero-telegram\test\hammer-motor.test.cjs`: **11/11 test başarılı** (7 izole bot testi + 4 Hammer motor ve gerçek arşiv tekrar testi).
   - `botlar-v1` klasöründe sıfır değişiklik yapıldı.
+
+---
+
+# 08.12.2026
+
+## 🛠️ Yaptıklarımız
+- GitHub uzak depoları (`origin`: `gurolsarioglu/newbot.git`, `takip`: `gurolsarioglu/takip.git`) tarandı; `origin/master` güncel (`80c9be5`), `takip/master` ise yerel `botlar-v1` (`1.21.0`, `c2feaa6`) üzerinde **26 yeni commit** (`34cfcb2`, **Botlar V1.26.0**) içerdiği tespit edildi.
+- `takip/master` (`34cfcb2`) üzerindeki **53 güncellenen/eklenen dosya** (40 yeni, 13 güncel) yerel gizli ayarlara (`db/baglanti.json`, `db/coingecko.json`, `telegram/ayarlar.json`), `data/` ve `node_modules/` klasörlerine dokunulmadan `botlar-v1/` içine aktarıldı.
+- `botlar-v1/data/kontrol/web.yeniden` mekanizması ile yalnız `web` servisi (`PID 44288`) 1 saniyede zarif yeniden başlatıldı; `motor`, `yazici`, `mumlar`, `karne`, `turev`, `akis` sıfır kesintiyle (`restarts: 0`) çalışmaya devam etti.
+
+## 💡 Düşündüklerimiz
+- `c2feaa6..34cfcb2` aralığında yalnızca `web/` (Terminal V1.22–V1.26: OLED tema, çizim/alarm/pozisyon motoru, 7 grafikli `veri.html`, Nadaraya-Watson/MavilimW/Linear Regression katmanları), `VERSION`, `package.json`, `denetci.cjs` (Linux `pg_dump` uyumu) ve test/Docker dosyalarının değiştiği doğrulandığı için çalışan `motor` ve diğer 5 servisi kapatmadan yalnız `web` servisini yeniden başlatmak en güvenli sıfır-kesintili yol oldu.
+- `origin/master` (`newbot.git`) ile `takip/master` (`takip.git`) ayrı geçmişlere sahip olduğundan `botlar-v1/` dosyaları `origin` indeksine eklenmeden doğrudan disk üzerinde senkronize edildi.
+
+## 💬 Konuşmalarımız ve Onaylananlar
+- Kullanıcı: *"github reposunudan projenin son hali indir ve çalıştır"* talimatını verdi.
+
+## ✅ Tamamlanan İşler ve Doğrulama
+- `botlar-v1` resmi CI 12 birim test paketi: **12/12 PASS** (`test-terminal.cjs` 115/115, `test-drawing.cjs` 11/11, `test-alarm.cjs` 9/9, `test-terminal-overlays.cjs` 8/8, `test-mtf-matrix.cjs` 4/4, `test-radar.cjs` 4/4, `test-yorulma.cjs` 4/4, `test-position.cjs` 3/3, `test-flow-overlay.cjs` 3/3, `test-popout.cjs` 3/3, `test-coingecko.cjs`, `test-data-engine.cjs`).
+- Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **11/11 HTTP 200 OK** (`/api/status` → `version: "1.26.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
+- `visivero-telegram` 5 aktif botu (`m1`, `m1-premium`, `4sniper`, `fr`, `v3`) kesintisiz çalışmaya ve canlı sinyal göndermeye devam ediyor.
