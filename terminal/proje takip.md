@@ -1096,3 +1096,23 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
 - `botlar-v1` resmi CI 12 birim test paketi: **12/12 PASS** (`test-terminal.cjs` 115/115, `test-drawing.cjs` 11/11, `test-alarm.cjs` 9/9, `test-terminal-overlays.cjs` 8/8, `test-mtf-matrix.cjs` 4/4, `test-radar.cjs` 4/4, `test-yorulma.cjs` 4/4, `test-position.cjs` 3/3, `test-flow-overlay.cjs` 3/3, `test-popout.cjs` 3/3, `test-coingecko.cjs`, `test-data-engine.cjs`).
 - Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **11/11 HTTP 200 OK** (`/api/status` → `version: "1.26.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
 - `visivero-telegram` 5 aktif botu (`m1`, `m1-premium`, `4sniper`, `fr`, `v3`) kesintisiz çalışmaya ve canlı sinyal göndermeye devam ediyor.
+
+---
+
+# 10.12.2026
+
+## 🛠️ Yaptıklarımız
+- GitHub uzak depoları (`origin` ve `takip`) çekildi; `origin/master` güncel (`81c4c89`), `takip/master` ise `34cfcb2..62b3f16` (**Botlar V1.27.0**: 1dk grafik / Scalp düzeni, PMax katmanı ve Windows `botlar-docker.bat` aracı) güncellemesini içerdiği doğrulandı.
+- `takip/master` (`62b3f16`) üzerindeki **15 dosya** (14 güncel, 1 yeni: `botlar-docker.bat`) çakışmasız şekilde yerel `botlar-v1/` dizinine aktarıldı; yerel gizli ayarlar, `data/` ve `node_modules/` korundu.
+- `botlar-v1/data/kontrol/web.yeniden` ile yalnız `web` servisi (`PID 18348`) 1 saniyede zarif yeniden başlatıldı; `motor`, `yazici`, `mumlar`, `karne`, `turev`, `akis` sıfır kesintiyle (`restarts: 0`) çalışmaya devam etti.
+
+## 💡 Düşündüklerimiz
+- V1.27.0 değişiklikleri yalnızca `web/` katmanı, `VERSION`, `package.json`, `botlar-docker.bat` ve test dosyalarında olduğundan çalışan 6 arka plan servisine dokunmadan yalnız `web` servisinin yenilenmesi sıfır kesinti sağladı.
+- 09.12.2026 bilgisayar yeniden başlatması sonrası `botlar-v1` Görev Zamanlayıcı ile otomatik açılırken `visivero-telegram` altındaki 5 tokenli botun (`m1`, `m1-premium`, `4sniper`, `fr`, `v3`) kapalı kaldığı tespit edilip kullanıcıya raporlandı.
+
+## 💬 Konuşmalarımız ve Onaylananlar
+- Kullanıcı: *"projey son haline güncelle ve çalıştır"* talimatını verdi.
+
+## ✅ Tamamlanan İşler ve Doğrulama
+- `botlar-v1` resmi CI 12 birim test paketi: **12/12 PASS** (`test-terminal.cjs` 116/116, `test-terminal-overlays.cjs` 11/11, `test-drawing.cjs` 11/11, `test-alarm.cjs` 9/9, `test-mtf-matrix.cjs` 4/4, `test-radar.cjs` 4/4, `test-yorulma.cjs` 4/4, `test-position.cjs` 3/3, `test-flow-overlay.cjs` 3/3, `test-popout.cjs` 3/3, `test-coingecko.cjs`, `test-data-engine.cjs`).
+- Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **11/11 HTTP 200 OK** (`/api/status` → `version: "1.27.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
