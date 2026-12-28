@@ -1116,3 +1116,22 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
 ## ✅ Tamamlanan İşler ve Doğrulama
 - `botlar-v1` resmi CI 12 birim test paketi: **12/12 PASS** (`test-terminal.cjs` 116/116, `test-terminal-overlays.cjs` 11/11, `test-drawing.cjs` 11/11, `test-alarm.cjs` 9/9, `test-mtf-matrix.cjs` 4/4, `test-radar.cjs` 4/4, `test-yorulma.cjs` 4/4, `test-position.cjs` 3/3, `test-flow-overlay.cjs` 3/3, `test-popout.cjs` 3/3, `test-coingecko.cjs`, `test-data-engine.cjs`).
 - Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **11/11 HTTP 200 OK** (`/api/status` → `version: "1.27.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
+
+---
+
+# 28.12.2026
+
+## 🛠️ Yaptıklarımız
+- GitHub uzak depoları (`origin` ve `takip`) çekildi; `origin/master` güncel (`f13270b`), `takip/master` ise `62b3f16..7f4ca83` (**9 yeni commit**, **Botlar V1.28.0 → V1.33.0** + `terminal/hls-indirici`) güncellemelerini içerdiği görüldü.
+- `takip/master` (`7f4ca83`) üzerindeki **77 dosya** (57 yeni, 20 güncel: `botlar-v1` V1.33.0 + `hls-indirici`) çakışmasız şekilde yerel çalışma dizinine aktarıldı; yerel gizli ayarlar (`baglanti.json`, `coingecko.json`, `ayarlar.json`), `data/` ve `node_modules/` korundu.
+- `botlar-v1/data/kontrol/web.yeniden` ile yalnız `web` servisi (`PID 28184`) 1 saniyede zarif yeniden başlatıldı; `motor`, `yazici`, `mumlar`, `karne`, `turev`, `akis` sıfır kesintiyle (`restarts: 0`) çalışmaya devam etti.
+
+## 💡 Düşündüklerimiz
+- V1.28.0–V1.33.0 aralığındaki değişiklikler (Eğitim paneli, Fibonacci, izole Heikin-Ashi & Mum İçi Akış, Isı Haritası `isi.html`, yeni tasarımlar, Hacim/OI/OHLC gösterge anahtarları, Kafana göre serbest çalışma alanı `free-workspace.js`, CoinGlass tarzı tasfiye haritası detay kartı) yalnızca `web/` ve `egitim/` katmanlarında olduğundan diğer 6 servis kesintisiz bırakıldı.
+
+## 💬 Konuşmalarımız ve Onaylananlar
+- Kullanıcı: *"git hub reposundaki son güncellemeyi indir"* talimatını verdi.
+
+## ✅ Tamamlanan İşler ve Doğrulama
+- `botlar-v1` resmi CI 15 birim test paketi: **15/15 PASS** (`test-terminal.cjs` 116/116, `test-terminal-overlays.cjs` 16/16, `test-drawing.cjs` 12/12, `test-isi.cjs` 11/11, `test-alarm.cjs` 9/9, `test-egitim.cjs` 8/8, `test-mtf-matrix.cjs` 4/4, `test-radar.cjs` 4/4, `test-yorulma.cjs` 4/4, `test-popout.cjs` 4/4, `test-position.cjs` 3/3, `test-flow-overlay.cjs` 3/3, `test-free-workspace.cjs`, `test-coingecko.cjs`, `test-data-engine.cjs`).
+- Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **13/13 HTTP 200 OK** (`/api/status` → `version: "1.33.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/isi.html`, `/egitim.html`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
