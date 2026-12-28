@@ -1151,3 +1151,4 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
   - Tüm değiştirilen JS dosyaları (`node -c`) ve `terminal.html` satır içi betiği (`vm.Script`) sıfır sözdizimi hatasıyla doğrulandı.
   - Resmi CI 15 birim test paketi (`test-free-workspace.cjs` dahil): **15/15 PASS**.
   - `botlar-v1` `web` servisi (`PID 24640`) zarif yeniden başlatıldı; `motor` ve diğer 5 servis kesintisiz (`restarts: 0`).
+  - **Sürüm & Docker (GHCR) Yayını (`Botlar V1.34.0`):** `botlar-v1/VERSION` ve `package.json` `1.34.0` sürümüne yükseltilip `takip/master` (`3156ad1`) reposuna gönderildi; yerel `web` servisi `V1.34.0` olarak yenilendi. GitHub Actions `Botlar V1 Docker (GHCR)` (`52357086868`) 15/15 birim testi + canlı PostgreSQL 18 smoke testi geçerek çoklu mimari (`linux/amd64`, `linux/arm64`) imajını `ghcr.io/gurolsarioglu/botlar-v1:latest`, `:1.34.0` ve `:sha-3156ad1` etiketleriyle yayınladı.
