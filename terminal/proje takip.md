@@ -1135,3 +1135,19 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
 ## ✅ Tamamlanan İşler ve Doğrulama
 - `botlar-v1` resmi CI 15 birim test paketi: **15/15 PASS** (`test-terminal.cjs` 116/116, `test-terminal-overlays.cjs` 16/16, `test-drawing.cjs` 12/12, `test-isi.cjs` 11/11, `test-alarm.cjs` 9/9, `test-egitim.cjs` 8/8, `test-mtf-matrix.cjs` 4/4, `test-radar.cjs` 4/4, `test-yorulma.cjs` 4/4, `test-popout.cjs` 4/4, `test-position.cjs` 3/3, `test-flow-overlay.cjs` 3/3, `test-free-workspace.cjs`, `test-coingecko.cjs`, `test-data-engine.cjs`).
 - Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **13/13 HTTP 200 OK** (`/api/status` → `version: "1.33.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/isi.html`, `/egitim.html`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
+
+### 🪟 Ek Geliştirme (28.12.2026) — Kafana Göre: Bot Sinyallerinden Pencereye Coin Atama + Pencere Bazlı Çizim / Alarm / Pozisyon
+- **Yaptıklarımız:**
+  - `botlar-v1/web/public/free-workspace.js`: Her pencere grafiğine `p.ch.sym` kimliği eklendi; tıklamalar capture aşamasında yakalanarak (`addEventListener('mousedown', ..., true)`) çizim/alarm tıklamasından önce pencerenin aktifleşmesi sağlandı; `onActiveChange`, `onPanesChange`, `onLiveTick`, `getActiveSymbol`, `getLivePrice`, `getCharts`, `getSymbols`, `focusOrAssignSymbol` API'leri eklendi.
+  - `botlar-v1/web/public/terminal.html`: `pickSymbol()` ve `focusSymbol()` yardımcıları eklendi; yan paneldeki **Bot sinyalleri**, ayrı penceredeki `sinyal.html` (`BroadcastChannel`), izleme listesi, arama kutusu ve ok tuşları `Kafana göre` açıkken doğrudan seçili aktif pencereye coin atayacak şekilde bağlandı; `Chart` sınıfındaki `!this.isFree` engelleri kaldırılarak `Kafana göre` pencerelerinde **Çizim, Alarm ve Pozisyon** tam etkinleştirildi.
+  - `botlar-v1/web/public/drawing-ui.js`: Tek sembollü `state.items` yerine coin bazlı çoklu önbelleğe (`itemsBySym`) geçildi (`loadSymbols`, `setActiveSymbol`, `chart.sym` tabanlı çizim/seçim/sürükleme/silme/trend alarmı). Yan yana farklı coinler kendi çizimlerini izole gösterir; aynı coinin farklı zaman dilimi pencereleri anlık senkron çalışır.
+  - `botlar-v1/web/public/alarm-ui.js`: Tüm açık `Kafana göre` pencerelerinin coinleri için eşzamanlı canlı alarm değerlendirmesi (`checkLive`), grafikte alarm kurma/sürükleme, `Alt+A` hızlı alarm, trend çizgisi alarmı ve panelde aktif pencerenin coin filtresi/etiketi eklendi.
+  - `botlar-v1/web/public/position-overlay.js`: Her pencerede o pencerenin coininin açık pozisyon giriş çizgisi ve canlı ROE/PnL rozeti çizilir; panel başlığı ve giriş fiyatı aktif pencerenin coinine göre otomatik dolar.
+  - `botlar-v1/web/public/terminal-ek.css`: Aktif `Kafana göre` penceresi (`.fp-active` başlık tonu ve `#1..#6` rozeti) Klasik, Tasarım 2 ve Tasarım 3'te belirginleştirildi.
+  - `botlar-v1/db/test-free-workspace.cjs`: Bot sinyali → yeni pencereye atama → 2. pencere seçimi → farklı coin atama ve çoklu coin çizim/alarm/pozisyon bağları için uçtan uca testler eklendi.
+- **Konuşmalarımız ve Onaylananlar:**
+  - Kullanıcı `Kafana göre` ekran görüntüsüyle birlikte bot sinyallerindeki coin isimlerine tıklayınca yeni/seçili pencereye atanabilmesini, diğer pencereyi seçince başka bot sinyalinden farklı coin açabilmesini ve bu pencerelerde alarm, çizim araçları ile pozisyon takibinin çalışmasını istedi.
+- **Tamamlanan İşler ve Doğrulama:**
+  - Tüm değiştirilen JS dosyaları (`node -c`) ve `terminal.html` satır içi betiği (`vm.Script`) sıfır sözdizimi hatasıyla doğrulandı.
+  - Resmi CI 15 birim test paketi (`test-free-workspace.cjs` dahil): **15/15 PASS**.
+  - `botlar-v1` `web` servisi (`PID 24640`) zarif yeniden başlatıldı; `motor` ve diğer 5 servis kesintisiz (`restarts: 0`).
