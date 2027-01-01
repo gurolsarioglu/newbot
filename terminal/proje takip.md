@@ -1153,3 +1153,32 @@ Visivero ağı, WebSocket akışları ve Next.js derleme paketleri taranarak sis
   - `botlar-v1` `web` servisi (`PID 24640`) zarif yeniden başlatıldı; `motor` ve diğer 5 servis kesintisiz (`restarts: 0`).
   - **Sürüm & Docker (GHCR) Yayını (`Botlar V1.34.0`):** `botlar-v1/VERSION` ve `package.json` `1.34.0` sürümüne yükseltilip `takip/master` (`3156ad1`) reposuna gönderildi; yerel `web` servisi `V1.34.0` olarak yenilendi. GitHub Actions `Botlar V1 Docker (GHCR)` (`52357086868`) 15/15 birim testi + canlı PostgreSQL 18 smoke testi geçerek çoklu mimari (`linux/amd64`, `linux/arm64`) imajını `ghcr.io/gurolsarioglu/botlar-v1:latest`, `:1.34.0` ve `:sha-3156ad1` etiketleriyle yayınladı.
   - **Botlar V1.34.1 (Araç Çubuğu Sadeleştirme):** Kullanıcı talebiyle araç çubuğundaki `Sinyal işaretleri` ve `M1 dahil` onay kutuları şimdilik ekrandan kaldırıldı (`hidden style="display:none"` — ileride tek satırda geri açılabilir), yerel `web` servisi `V1.34.1` ile yenilenip `takip/master` (GHCR) ve `origin/master` depolarına gönderildi.
+
+---
+
+# 01.01.2027
+
+## 🛠️ Yaptıklarımız
+- GitHub uzak depoları (`origin` ve `takip`) çekildi; `origin/master` güncel (`6d3e270`), `takip/master` ise `e19a7bf..567ad34` (**7 yeni commit**, **Botlar V1.35.0 → V1.39.0** + güncel `Takip.md`) güncellemelerini içerdiği görüldü:
+  - `3dc62b1` **V1.35.0:** Pivots (Traditional Auto) katmanı (`pivots-overlay.js`) ve Kafana göre üst başlık coin senkronizasyonu.
+  - `c436688` **V1.36.0:** Tillson T3 (Kıvanç Özbilgiç) katmanı, Fibo çizgisi ve ayar penceresi.
+  - `fe38261` **V1.36.1:** Araç çubuğundaki `Sinyal işaretleri` ve `M1 dahil` onay kutuları tekrar görünür hale getirildi.
+  - `157c297` **V1.37.0:** 35 yeni eğitim videosu notları (`.srt`/`.txt`/`analiz.md`/`notlar.json`) ve Docker otomatik Drive eşitleme (`docker/egitim-sync.cjs`).
+  - `5a88318` **V1.38.0:** PMax özelleştirme penceresi ve zaman dilimi bazlı katman/gösterge profilleri (`tf-profiles.js`).
+  - `bd00bc3` **V1.38.1:** Katmanlar/Göstergeler menüsünde tek tam genişlik "Tümüne uygula" düğmesi.
+  - `567ad34` **V1.39.0:** Tillson T3 ve PMax sağ eksen fiyat etiketleri ile dinamik tıklama alarmı.
+- `takip/master` (`567ad34`) üzerinden **94 dosya** (76 yeni, 18 güncel: `terminal/botlar-v1` + `terminal/Takip.md`) Türkçe dosya adları korunarak (`core.quotepath=false`, `-z`) yerel çalışma dizinine aktarıldı; yerel gizli ayarlar (`baglanti.json`, `coingecko.json`, `ayarlar.json`), `data/` ve `node_modules/` korundu.
+- `botlar-v1/data/kontrol/web.yeniden` ile yalnız `web` servisi (`PID 20888`) 1 saniyede zarif yeniden başlatıldı; `motor`, `yazici`, `mumlar`, `karne`, `turev`, `akis` sıfır kesintiyle (`restarts: 0`) çalışmaya devam etti.
+
+## 💡 Düşündüklerimiz
+- `e19a7bf..567ad34` aralığındaki değişiklikler yalnızca `web/`, `egitim/`, `docker/` ve birim test dosyalarında olduğu ve `package.json` bağımlılığı (`pg ^8.16.0`) değişmediği için çalışan diğer 6 servis kesintisiz bırakıldı.
+- `egitim/` altındaki Türkçe karakterli dosya adlarının eksiksiz senkronize edilmesi için `git -c core.quotepath=false diff -z` kullanıldı; eski yerel `Takip.md` kopyası incelenip veri kaybı olmadığı doğrulandıktan sonra güncel `567ad34` sürümüyle eşitlendi.
+
+## 💬 Konuşmalarımız ve Onaylananlar
+- Kullanıcı: *"güncel repoyu indirelim."* talimatını verdi.
+
+## ✅ Tamamlanan İşler ve Doğrulama
+- `botlar-v1` resmi CI **18/18 birim test paketi PASS**: `test-terminal.cjs` (116/116), `test-terminal-overlays.cjs` (22/22), `test-drawing.cjs` (12/12), `test-alarm.cjs` (11/11), `test-isi.cjs` (11/11), `test-egitim.cjs` (8/8), `test-egitim-sync.cjs` (7/7), `test-pivots.cjs` (7/7), `test-tf-profiles.cjs` (6/6), `test-yorulma.cjs` (4/4), `test-radar.cjs` (4/4), `test-mtf-matrix.cjs` (4/4), `test-popout.cjs` (4/4), `test-position.cjs` (3/3), `test-flow-overlay.cjs` (3/3), `test-coingecko.cjs`, `test-free-workspace.cjs`, `test-data-engine.cjs`.
+- Canlı uç nokta doğrulaması (`http://127.0.0.1:3200`): **15/15 HTTP 200 OK** (`/api/status` → `version: "1.39.0"`, `/terminal.html`, `/sinyal.html`, `/veri.html`, `/isi.html`, `/egitim.html`, `/pivots-overlay.js`, `/tf-profiles.js`, `/api/kasa`, `/api/t/izleme`, `/api/t/cizim?symbol=BTCUSDT`, `/api/t/alarm`, `/api/t/pozisyon`, `/api/t/coingecko-key`, `/api/messages?bot=m1&limit=1`).
+- `denetci.cjs` (`PID 3044`) altında 7/7 servis aktif, `restarts: 0`, `web` (`PID 20888`) `Botlar 1.39.0 → http://localhost:3200` olarak doğrulandı.
+
